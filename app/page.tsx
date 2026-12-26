@@ -496,8 +496,8 @@ export default function Home() {
               }
             }}
             rows={1}
-            placeholder="Ask Nova anything…"
-            className="max-h-32 flex-1 resize-none rounded-3xl border border-white/15 bg-white/5 px-5 py-3 outline-none placeholder:text-[#b9c4d6] focus:border-[#5eb1ef]"
+            placeholder="Ask Nova…"
+            className="max-h-32 min-w-0 flex-1 resize-none rounded-3xl border border-white/15 bg-white/5 px-4 py-3 outline-none placeholder:text-[#b9c4d6] focus:border-[#5eb1ef]"
           />
           {loading ? (
             <button
