@@ -250,7 +250,7 @@ export default function Home() {
   return (
     <main className="nova-bg flex min-h-screen text-[#f5efe6]">
       <aside
-        className={`fixed inset-y-0 left-0 z-20 flex w-72 flex-col border-r border-white/10 bg-[#0a1024]/95 p-4 backdrop-blur transition-transform md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-20 flex w-72 flex-col border-r border-white/10 bg-[#0a1024] p-4 backdrop-blur transition-transform md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -323,7 +323,7 @@ export default function Home() {
           <h1 className="mt-2 font-serif text-4xl font-bold tracking-wide">
             Nova <span className="text-[#e8833a]">✨</span>
           </h1>
-          <p className="mt-1 text-sm text-[#b9c4d6]">
+          <p className="mt-1 text-sm font-medium text-[#dbe6f5]">
             Your cosmic AI companion · built by Tanushka Kamle
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -496,8 +496,8 @@ export default function Home() {
               }
             }}
             rows={1}
-            placeholder="Ask Nova anything… (Enter to send, Shift+Enter for new line)"
-            className="max-h-32 flex-1 resize-none rounded-3xl border border-white/15 bg-white/5 px-5 py-3 outline-none placeholder:text-[#8a97ad] focus:border-[#5eb1ef]"
+            placeholder="Ask Nova anything…"
+            className="max-h-32 flex-1 resize-none rounded-3xl border border-white/15 bg-white/5 px-5 py-3 outline-none placeholder:text-[#b9c4d6] focus:border-[#5eb1ef]"
           />
           {loading ? (
             <button

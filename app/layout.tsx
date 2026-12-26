@@ -1,5 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#070b1a",
+};
 
 export const metadata: Metadata = {
   title: "Nova — Cosmic AI Chatbot by Tanushka Kamle",
