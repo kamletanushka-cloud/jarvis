@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     .filter((m: { text: string }) => m.text?.trim())
     .map((m: { role: string; text: string }) => ({
       role: m.role === "user" ? "user" : "model",
-      parts: [{ text: String(m.text).slice(0, 8000) }],
+      parts: [{ text: String(m.text).slice(0, 8000) }] as Array<{ text: string } | { inlineData: { mimeType: string; data: string } }>,
     }));
 
   // Attach image to the last user message (multimodal)
