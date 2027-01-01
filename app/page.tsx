@@ -7,6 +7,21 @@ type AudioPayload = { mimeType: string; data: string };
 const GREETING: Message = { role: "model", text: "Good evening, Tanushka. All systems are online. How may I assist you?" };
 const VOICE_RULE = "\n[Voice conversation: reply in maximum 15 words, friendly and natural, no markdown, no emojis.]";
 if (typeof window !== "undefined") fetch("/api/chat", { method: "GET" }).catch(() => {});
+const PREFERRED_VOICES = ["daniel", "google uk english male", "microsoft ryan", "microsoft george", "arthur", "brian", "google uk english", "en-gb"];
+let cachedVoices: SpeechSynthesisVoice[] = [];
+function loadVoices() { try { const v = window.speechSynthesis.getVoices(); if (v.length) cachedVoices = v; return cachedVoices; } catch { return cachedVoices; } }
+if (typeof window !== "undefined" && "speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = () => loadVoices(); }
+function pickBritishVoice(): SpeechSynthesisVoice | null {
+  const voices = loadVoices();
+  if (!voices.length) return null;
+  const gb = voices.filter((v) => /^en[-_]GB/i.test(v.lang));
+  for (const name of PREFERRED_VOICES) { const hit = gb.find((v) => v.name.toLowerCase().includes(name)); if (hit) return hit; }
+  const gbMale = gb.find((v) => /male|daniel|arthur|brian|ryan|george|oliver|thomas/i.test(v.name) && !/female/i.test(v.name));
+  if (gbMale) return gbMale;
+  if (gb.length) return gb[0];
+  for (const name of PREFERRED_VOICES) { const hit = voices.find((v) => v.name.toLowerCase().includes(name)); if (hit) return hit; }
+  return voices.find((v) => /^en/i.test(v.lang) && /male/i.test(v.name) && !/female/i.test(v.name)) || null;
+}
 function Reactor({ status, mini = false }: { status: Status; mini?: boolean }) {
   return (<span className={`reactor ${mini ? "reactor-mini" : ""} is-${status}`} aria-hidden="true"><i className="ticks" /><i className="seg seg-outer" /><i className="metal" /><i className="seg seg-inner" /><i className="triangle" /><i className="core" /></span>);
 }
@@ -29,17 +44,24 @@ export default function Home() {
   useEffect(() => { try { const s = localStorage.getItem("jarvis-messages"); if (s) { const m = JSON.parse(s); if (Array.isArray(m) && m.length) { setMessages(m); messagesRef.current = m; } } } catch {} }, []);
   useEffect(() => { messagesRef.current = messages; try { localStorage.setItem("jarvis-messages", JSON.stringify(messages.slice(-40))); } catch {} }, [messages]);
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, view]);
+  useEffect(() => { if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = () => loadVoices(); } }, []);
   function speak(text: string) {
     if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/[*#`_>\[\]]/g, "").slice(0, 400));
-    u.rate = 1.12; u.pitch = 0.9; u.lang = "en-IN";
-    const voices = window.speechSynthesis.getVoices();
-    u.voice = voices.find((v) => /en[-_]IN/i.test(v.lang)) || voices.find((v) => /en[-_]GB/i.test(v.lang)) || voices[0] || null;
-    u.onstart = () => setStatus("speaking"); u.onend = () => setStatus("idle"); u.onerror = () => setStatus("idle");
-    window.speechSynthesis.speak(u);
+    const clean = text.replace(/[*#`_>\[\]]/g, "").slice(0, 400);
+    const utter = () => {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(clean);
+      const voice = pickBritishVoice();
+      if (voice) u.voice = voice;
+      u.lang = "en-GB"; u.rate = 0.95; u.pitch = 0.9; u.volume = 1;
+      u.onstart = () => setStatus("speaking"); u.onend = () => setStatus("idle"); u.onerror = () => setStatus("idle");
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(u);
+    };
+    if (loadVoices().length) utter();
+    else { let done = false; const go = () => { if (!done) { done = true; utter(); } }; window.speechSynthesis.onvoiceschanged = () => { loadVoices(); go(); }; setTimeout(go, 600); }
   }
-  function primeSpeech() { try { if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); } } catch {} }
+  function primeSpeech() { try { if ("speechSynthesis" in window) { loadVoices(); const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "en-GB"; const v = pickBritishVoice(); if (v) u.voice = v; window.speechSynthesis.speak(u); } } catch {} }
   async function send(text: string, spoken = false, audio?: AudioPayload) {
     const display = audio ? "Voice message" : text.trim();
     if (!display || busyRef.current) return;
