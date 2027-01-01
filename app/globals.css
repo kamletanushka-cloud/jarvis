@@ -62,3 +62,12 @@ button,input{font:inherit}button{cursor:pointer;background:none;border:0;color:i
 .send:disabled{opacity:.35}
 @media (max-width:640px){.reactor{width:min(76vw,360px);height:min(76vw,360px)}.reactor-mini{width:36px;height:36px}.msg{max-width:92%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Border rings (reliable rendering) */
+.landing{background:linear-gradient(180deg,#020812,#010409 75%)}
+.ticks,.seg-outer,.metal,.seg-inner{background:transparent;-webkit-mask:none;mask:none}
+.ticks{border:1px dashed rgba(148,210,240,.45)}
+.seg-outer{border:20px solid #2b3641;border-top-color:#77899a;border-right-color:#111a23;border-bottom-color:#54646f;border-left-color:#1c2833}
+.metal{border:11px solid #46545f;border-top-color:#9db2c4;border-right-color:#1a242e;border-bottom-color:#6b7c8c;border-left-color:#232f3a}
+.seg-inner{border:13px solid rgba(103,232,249,.16);border-left-color:rgba(165,243,252,.95);border-right-color:rgba(165,243,252,.95);filter:drop-shadow(0 0 9px rgba(103,232,249,.5))}
+.chat-link{color:#cfeefb;text-indent:0;padding-left:26px}
+.reactor-mini .seg-outer{border-width:5px}.reactor-mini .metal{border-width:3px}.reactor-mini .seg-inner{border-width:3px}
