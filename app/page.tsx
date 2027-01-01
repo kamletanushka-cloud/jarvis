@@ -66,7 +66,7 @@ export default function Home() {
     const saved = localStorage.getItem("nova-chats");
     if (saved) {
       try {
-        const parsed: Chat[] = JSON.parse(saved);
+        const parsed: Chat[] = JSON.parse(saved).map((c: Chat) => ({...c, messages: c.messages.map(m => m.text.startsWith("Hi, I'm Nova") ? GREETING : m)}));
         if (parsed.length) {
           setChats(parsed);
           setActiveId(parsed[0].id);
