@@ -73,3 +73,8 @@ button,input{font:inherit}button{cursor:pointer;background:none;border:0;color:i
 .reactor-mini .seg-outer{border-width:5px}.reactor-mini .metal{border-width:3px}.reactor-mini .seg-inner{border-width:3px}
 .landing{position:relative}
 .chat-link{position:absolute;left:50%;translate:-50% 0;bottom:calc(30px + env(safe-area-inset-bottom));margin:0;color:#e8f6fc!important}
+.transcript{margin-top:26px;width:min(92vw,560px);max-height:24dvh;overflow-y:auto;text-align:center;scrollbar-width:none}
+.transcript::-webkit-scrollbar{display:none}
+.transcript p{margin:0 0 8px;font-size:13px;line-height:1.55;color:#c9e6f2;overflow-wrap:anywhere}
+.transcript p span{font-family:var(--font-display),"Space Grotesk",sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--cyan)}
+.transcript p.live{opacity:.65;font-style:italic}
