@@ -7,22 +7,22 @@ type Message = { role: "user" | "model"; text: string };
 type Chat = { id: string; title: string; mode: string; messages: Message[] };
 
 const MODES = [
-  { id: "nova", label: "✨ Nova" },
-  { id: "movie", label: "🎬 Movie" },
-  { id: "beauty", label: "💄 Beauty" },
-  { id: "code", label: "💻 Code" },
+  { id: "nova", label: "J.A.R.V.I.S." },
+  { id: "movie", label: "CINEMA" },
+  { id: "beauty", label: "BEAUTY" },
+  { id: "code", label: "CODE" },
 ];
 
 const SUGGESTIONS = [
-  "Recommend a movie for tonight 🎬",
-  "Give me a simple makeup look 💄",
-  "Explain AI like I'm five 🤖",
-  "Write a caption for my reel ✨",
+  "Recommend a movie for tonight",
+  "Give me a simple makeup look",
+  "Explain AI like I'm five",
+  "Write a caption for my reel",
 ];
 
 const GREETING: Message = {
   role: "model",
-  text: "Hi, I'm Nova ✨ Ask me anything — movies, makeup, tech, or life.",
+  text: "Good evening. J.A.R.V.I.S. online and at your service. Movies, makeup, code, or life — what shall we build tonight?",
 };
 
 function makeChat(mode: string): Chat {
@@ -204,13 +204,13 @@ export default function Home() {
   function exportChat() {
     if (!active) return;
     const text = messages
-      .map((m) => `${m.role === "user" ? "You" : "Nova"}: ${m.text}`)
+      .map((m) => `${m.role === "user" ? "You" : "J.A.R.V.I.S."}: ${m.text}`)
       .join("\n\n");
     const blob = new Blob([text], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${active.title.replace(/[^\w ]/g, "") || "nova-chat"}.txt`;
+    a.download = `${active.title.replace(/[^\w ]/g, "") || "jarvis-chat"}.txt`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -250,13 +250,13 @@ export default function Home() {
   return (
     <main className="nova-bg flex min-h-screen text-[#f5efe6]">
       <aside
-        className={`fixed inset-y-0 left-0 z-20 flex w-72 flex-col border-r border-white/10 bg-[#0a1024] p-4 backdrop-blur transition-transform md:static md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-20 flex w-72 flex-col border-r border-white/10 bg-[#04070d]/95 p-4 backdrop-blur transition-transform md:static md:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-serif text-xl font-bold">
-            Nova <span className="text-[#e8833a]">✨</span>
+          <h2 className="jarvis-title text-xl font-bold">
+            J.A.R.V.I.S.
           </h2>
           <button
             onClick={() => setSidebarOpen(false)}
@@ -267,9 +267,9 @@ export default function Home() {
         </div>
         <button
           onClick={newChat}
-          className="mb-4 rounded-full bg-gradient-to-r from-[#e8833a] to-[#b78b61] px-4 py-2.5 font-semibold text-white transition hover:opacity-90"
+          className="mb-4 rounded-full bg-gradient-to-r from-[#57d7ff] to-[#1b7fb8] px-4 py-2.5 font-semibold text-white transition hover:opacity-90"
         >
-          + New chat
+          + NEW PROTOCOL
         </button>
         <div className="flex-1 space-y-1 overflow-y-auto">
           {chats.map((c) => (
@@ -293,7 +293,7 @@ export default function Home() {
                 className="hidden text-[#8a97ad] hover:text-red-300 group-hover:block"
                 title="Delete chat"
               >
-                🗑
+                ✕
               </button>
             </div>
           ))}
@@ -310,21 +310,22 @@ export default function Home() {
               onClick={() => setSidebarOpen(true)}
               className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm md:hidden"
             >
-              ☰ Chats
+              ☰ LOGS
             </button>
             <span className="hidden md:block" />
             <button
               onClick={exportChat}
-              className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm transition hover:border-[#5eb1ef]"
+              className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-sm transition hover:border-[#57d7ff]"
             >
-              ⬇ Export
+              EXPORT
             </button>
           </div>
-          <h1 className="mt-2 font-serif text-4xl font-bold tracking-wide">
-            Nova <span className="text-[#e8833a]">✨</span>
+          <div className="arc-reactor" aria-hidden="true"><span className="ring r1"></span><span className="ring r2"></span><span className="core"></span></div>
+          <h1 className="mt-2 jarvis-title text-4xl font-bold">
+            J.A.R.V.I.S.
           </h1>
-          <p className="mt-1 text-sm font-medium text-[#dbe6f5]">
-            Your cosmic AI companion · built by Tanushka Kamle
+          <p className="mt-1 text-sm text-[#b9c4d6]">
+            Just A Rather Very Intelligent System · built by Tanushka Kamle
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             {MODES.map((m) => (
@@ -333,7 +334,7 @@ export default function Home() {
                 onClick={() => active && updateChat(active.id, { mode: m.id })}
                 className={`rounded-full px-4 py-1.5 text-sm transition ${
                   mode === m.id
-                    ? "bg-gradient-to-r from-[#e8833a] to-[#b78b61] text-white"
+                    ? "bg-gradient-to-r from-[#57d7ff] to-[#1b7fb8] text-white"
                     : "border border-white/15 bg-white/5 hover:bg-white/10"
                 }`}
               >
@@ -345,14 +346,14 @@ export default function Home() {
             <select
               value={model}
               onChange={(e) => setModel(e.target.value)}
-              className="rounded-full border border-white/15 bg-[#0a1024] px-3 py-1.5 outline-none"
+              className="rounded-full border border-white/15 bg-[#04070d] px-3 py-1.5 outline-none"
             >
-              <option value="gemini-3.5-flash-lite">⚡ Flash Lite (fast)</option>
-              <option value="gemini-3.5-flash">🚀 Flash (balanced)</option>
-              <option value="gemini-3.5-pro">🧠 Pro (smartest)</option>
+              <option value="gemini-3.5-flash-lite">MARK I · Flash Lite (fast)</option>
+              <option value="gemini-3.5-flash">MARK II · Flash (balanced)</option>
+              <option value="gemini-3.5-pro">MARK III · Pro (smartest)</option>
             </select>
             <label className="flex items-center gap-2">
-              🎨 Creativity {temperature.toFixed(1)}
+              CREATIVITY {temperature.toFixed(1)}
               <input
                 type="range"
                 min="0"
@@ -360,7 +361,7 @@ export default function Home() {
                 step="0.1"
                 value={temperature}
                 onChange={(e) => setTemperature(parseFloat(e.target.value))}
-                className="w-28 accent-[#e8833a]"
+                className="w-28 accent-[#57d7ff]"
               />
             </label>
             <span>≈ {approxTokens} tokens</span>
@@ -377,7 +378,7 @@ export default function Home() {
                 <div
                   className={`rounded-2xl px-4 py-3 text-[15px] leading-relaxed ${
                     m.role === "user"
-                      ? "whitespace-pre-wrap bg-gradient-to-r from-[#e8833a] to-[#b78b61] text-white"
+                      ? "whitespace-pre-wrap bg-gradient-to-r from-[#57d7ff] to-[#1b7fb8] text-white"
                       : "nova-md border border-white/10 bg-white/5"
                   }`}
                 >
@@ -386,7 +387,7 @@ export default function Home() {
                       <ReactMarkdown>{m.text}</ReactMarkdown>
                     ) : (
                       <span className="text-[#b9c4d6]">
-                        Nova is thinking<span className="animate-pulse">…</span>
+                        J.A.R.V.I.S. is thinking<span className="animate-pulse">…</span>
                       </span>
                     )
                   ) : (
@@ -396,14 +397,14 @@ export default function Home() {
                 {m.role === "model" && m.text && (
                   <div className="mt-1 flex gap-3 pl-2 text-xs text-[#8a97ad]">
                     <button onClick={() => copyText(m.text, i)} className="hover:text-white">
-                      {copied === i ? "✓ Copied" : "⧉ Copy"}
+                      {copied === i ? "✓ Copied" : "Copy"}
                     </button>
                     <button onClick={() => speak(m.text)} className="hover:text-white">
-                      🔊 Listen
+                      Listen
                     </button>
                     {i === messages.length - 1 && !loading && (
                       <button onClick={regenerate} className="hover:text-white">
-                        ↻ Regenerate
+                        Regenerate
                       </button>
                     )}
                   </div>
@@ -420,7 +421,7 @@ export default function Home() {
               <button
                 key={s}
                 onClick={() => send(s)}
-                className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm transition hover:border-[#e8833a] hover:bg-white/10"
+                className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm transition hover:border-[#57d7ff] hover:bg-white/10"
               >
                 {s}
               </button>
@@ -437,7 +438,7 @@ export default function Home() {
               className="h-16 w-16 rounded-xl object-cover"
             />
             <span className="text-sm text-[#b9c4d6]">
-              Image attached — ask Nova about it
+              Image attached — ask J.A.R.V.I.S. about it
             </span>
             <button
               onClick={() => setImage(null)}
@@ -468,11 +469,11 @@ export default function Home() {
             title="Upload image"
             className={`rounded-full border px-4 py-3 transition ${
               image
-                ? "border-[#e8833a] bg-[#e8833a]/20"
-                : "border-white/15 bg-white/5 hover:border-[#5eb1ef]"
+                ? "border-[#57d7ff] bg-[#57d7ff]/20"
+                : "border-white/15 bg-white/5 hover:border-[#57d7ff]"
             }`}
           >
-            🖼
+            IMG
           </button>
           <button
             type="button"
@@ -481,10 +482,10 @@ export default function Home() {
             className={`rounded-full border px-4 py-3 transition ${
               listening
                 ? "animate-pulse border-red-400 bg-red-400/20"
-                : "border-white/15 bg-white/5 hover:border-[#5eb1ef]"
+                : "border-white/15 bg-white/5 hover:border-[#57d7ff]"
             }`}
           >
-            🎙
+            MIC
           </button>
           <textarea
             value={input}
@@ -496,8 +497,8 @@ export default function Home() {
               }
             }}
             rows={1}
-            placeholder="Ask Nova…"
-            className="max-h-32 min-w-0 flex-1 resize-none rounded-3xl border border-white/15 bg-white/5 px-4 py-3 outline-none placeholder:text-[#b9c4d6] focus:border-[#5eb1ef]"
+            placeholder="At your service. Ask anything…"
+            className="max-h-32 flex-1 resize-none rounded-3xl border border-white/15 bg-white/5 px-5 py-3 outline-none placeholder:text-[#8a97ad] focus:border-[#57d7ff]"
           />
           {loading ? (
             <button
@@ -510,7 +511,7 @@ export default function Home() {
           ) : (
             <button
               type="submit"
-              className="rounded-full bg-gradient-to-r from-[#e8833a] to-[#b78b61] px-6 py-3 font-semibold text-white transition hover:opacity-90"
+              className="rounded-full bg-gradient-to-r from-[#57d7ff] to-[#1b7fb8] px-6 py-3 font-semibold text-white transition hover:opacity-90"
             >
               Send
             </button>
