@@ -1,99 +1,73 @@
 @import "tailwindcss";
 
-body {
-  background: #070b1a;
-}
+:root{--bg:#02070d;--panel:#06121d;--line:rgba(125,211,252,.22);--cyan:#67e8f9;--blue:#38bdf8;--text:#e6f4fb;--muted:#8fb3c7}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);overflow-x:hidden}
+body{font-family:var(--font-inter),Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input,select{font:inherit}
+button{cursor:pointer}
+::selection{background:rgba(56,189,248,.35)}
+.nova-bg{background:radial-gradient(720px 520px at 50% 42%,rgba(14,116,144,.20),transparent 62%),radial-gradient(1px 1px at 18% 24%,rgba(186,230,253,.7),transparent),radial-gradient(1px 1px at 82% 18%,rgba(186,230,253,.55),transparent),radial-gradient(1px 1px at 70% 78%,rgba(186,230,253,.45),transparent),linear-gradient(180deg,#030a12,#010409 70%)!important}
 
-.nova-bg {
-  background:
-    radial-gradient(700px 450px at 85% 0%, rgba(232, 131, 58, 0.16), transparent 60%),
-    radial-gradient(800px 550px at 10% 20%, rgba(94, 177, 239, 0.14), transparent 60%),
-    radial-gradient(600px 450px at 50% 100%, rgba(183, 139, 97, 0.12), transparent 60%),
-    #070b1a;
-}
+/* ---------- Landing: reactor, CTA, wake hint. Nothing else. ---------- */
+main.nova-bg:has(.arc-reactor):not(:has(aside)){position:fixed;inset:0;height:100dvh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;padding:0!important}
+main.nova-bg:has(.arc-reactor):not(:has(aside))>div:first-child{transform:translateY(-7vh);perspective:900px}
+main.nova-bg:has(.arc-reactor):not(:has(aside))>div:nth-child(2){position:absolute;left:0;right:0;bottom:max(6dvh,34px);margin:0!important;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px}
+main.nova-bg:has(.arc-reactor):not(:has(aside))>p{display:none!important}
+main.nova-bg:has(.arc-reactor):not(:has(aside))>div:nth-child(2) button:first-child{background:transparent!important;border:1px solid rgba(103,232,249,.55)!important;color:#e0f7ff!important;border-radius:999px!important;padding:15px 34px!important;font-family:var(--font-display),"Space Grotesk",sans-serif;font-size:13px!important;font-weight:600;letter-spacing:.34em;text-indent:.34em;box-shadow:0 0 24px rgba(34,211,238,.16),inset 0 0 18px rgba(34,211,238,.08);transition:box-shadow .25s,border-color .25s,transform .25s}
+main.nova-bg:has(.arc-reactor):not(:has(aside))>div:nth-child(2) button:first-child:hover{border-color:var(--cyan)!important;box-shadow:0 0 38px rgba(34,211,238,.34),inset 0 0 22px rgba(34,211,238,.14);transform:translateY(-1px)}
+main.nova-bg:has(.arc-reactor):not(:has(aside))>div:nth-child(2) button:not(:first-child){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--muted)!important;padding:4px 10px!important;font-size:10px!important;font-weight:500;letter-spacing:.32em;text-indent:.32em}
+main.nova-bg:has(.arc-reactor):not(:has(aside))>div:nth-child(2) button:not(:first-child):hover{color:var(--cyan)!important}
 
-/* Markdown inside Nova's bubbles */
-.nova-md p {
-  margin: 0 0 0.5rem;
+/* ---------- 3D arc reactor (pure CSS) ---------- */
+.arc-reactor{position:relative;width:min(64vmin,430px);height:min(64vmin,430px);aspect-ratio:1;border-radius:50%;transform-style:preserve-3d;transform:rotateX(8deg);animation:reactor-float 7s ease-in-out infinite;transition:filter .3s;filter:drop-shadow(0 18px 42px rgba(8,145,178,.28))}
+.arc-reactor:hover{filter:drop-shadow(0 20px 54px rgba(34,211,238,.45)) brightness(1.12)}
+.arc-reactor::before{content:"";position:absolute;inset:-4%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(125,211,252,.75) 0 1.2deg,transparent 1.2deg 9deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));mask:radial-gradient(farthest-side,transparent calc(100% - 14px),#000 calc(100% - 13px));transform:translateZ(-34px);animation:spin 70s linear infinite;opacity:.75}
+.arc-reactor::after{content:"";position:absolute;inset:37%;border-radius:50%;background:radial-gradient(circle at 42% 38%,#fff 0,#cffafe 22%,#67e8f9 48%,#0891b2 78%,rgba(8,145,178,.15) 100%);box-shadow:0 0 34px 10px rgba(103,232,249,.75),0 0 90px 34px rgba(34,211,238,.30),inset 0 0 18px rgba(255,255,255,.85);transform:translateZ(46px);animation:core-pulse 3.6s ease-in-out infinite}
+.arc-reactor>*{position:absolute!important;border-radius:50%!important;pointer-events:none}
+.arc-reactor>*:nth-child(1){inset:0!important;width:auto!important;height:auto!important;background:repeating-conic-gradient(from 8deg,rgba(186,230,253,.95) 0 7deg,rgba(14,116,144,.25) 7deg 12deg,transparent 12deg 18deg)!important;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 30px),#000 calc(100% - 29px));mask:radial-gradient(farthest-side,transparent calc(100% - 30px),#000 calc(100% - 29px));transform:translateZ(-18px);animation:spin 46s linear infinite;box-shadow:none!important}
+.arc-reactor>*:nth-child(2){inset:8.5%!important;width:auto!important;height:auto!important;border:1.5px dashed rgba(125,211,252,.75)!important;background:transparent!important;transform:translateZ(0);animation:spin-rev 34s linear infinite;box-shadow:0 0 22px rgba(34,211,238,.22),inset 0 0 22px rgba(34,211,238,.12)!important}
+.arc-reactor>*:nth-child(3){inset:17%!important;width:auto!important;height:auto!important;background:repeating-conic-gradient(from 0deg,rgba(103,232,249,.9) 0 16deg,transparent 16deg 30deg)!important;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 20px),#000 calc(100% - 19px));mask:radial-gradient(farthest-side,transparent calc(100% - 20px),#000 calc(100% - 19px));transform:translateZ(14px);animation:spin 26s linear infinite;box-shadow:none!important}
+.arc-reactor>*:nth-child(4){inset:26%!important;width:auto!important;height:auto!important;border:1px solid rgba(186,230,253,.65)!important;background:radial-gradient(circle,transparent 58%,rgba(34,211,238,.13) 100%)!important;transform:translateZ(26px);animation:spin-rev 20s linear infinite;box-shadow:0 0 26px rgba(34,211,238,.28),inset 0 0 26px rgba(34,211,238,.18)!important}
+.arc-reactor>*:nth-child(n+5){inset:31%!important;width:auto!important;height:auto!important;border:1px solid rgba(103,232,249,.4)!important;background:transparent!important;transform:translateZ(34px);box-shadow:inset 0 0 30px rgba(103,232,249,.22)!important}
+@keyframes spin{to{rotate:360deg}}
+@keyframes spin-rev{to{rotate:-360deg}}
+@keyframes core-pulse{0%,100%{scale:1;opacity:.94}50%{scale:1.06;opacity:1}}
+@keyframes reactor-float{0%,100%{transform:rotateX(8deg) rotateY(-4deg) translateY(0)}50%{transform:rotateX(5deg) rotateY(4deg) translateY(-8px)}}
+
+/* ---------- Chat HUD ---------- */
+main.nova-bg:has(aside){height:100dvh;max-height:100dvh;overflow:hidden}
+main.nova-bg:has(aside) header{border-bottom:1px solid var(--line)!important;background:rgba(3,12,20,.72)!important;backdrop-filter:blur(14px);padding:12px 16px!important}
+main.nova-bg:has(aside) header h1{font-family:var(--font-display),"Space Grotesk",sans-serif;font-size:17px!important;font-weight:600;letter-spacing:.30em;color:#f0fbff}
+main.nova-bg:has(aside) header p{display:none!important}
+main.nova-bg:has(aside) header>div:last-child{display:none!important}
+main.nova-bg:has(aside) header button,main.nova-bg:has(aside) header a{letter-spacing:.14em;font-size:11px!important;border-radius:999px!important}
+main.nova-bg:has(aside) aside{background:rgba(3,12,20,.88)!important;border-right:1px solid var(--line)!important;backdrop-filter:blur(14px)}
+main.nova-bg:has(aside) aside p{letter-spacing:.24em;font-size:10px!important;color:var(--muted)!important}
+main.nova-bg:has(aside) section{min-width:0}
+main.nova-bg:has(aside) section>div:first-child{scrollbar-width:thin;scrollbar-color:rgba(56,189,248,.4) transparent}
+main.nova-bg:has(aside) section>div:first-child>div{max-width:780px!important;margin-inline:auto;padding-inline:18px!important}
+main.nova-bg:has(aside) div[class*="rounded-2xl"]{border-radius:16px!important;line-height:1.65;font-size:15px}
+main.nova-bg:has(aside) form{border-top:1px solid var(--line)!important;background:rgba(3,12,20,.78)!important;backdrop-filter:blur(14px);padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important}
+main.nova-bg:has(aside) form>div{max-width:780px!important;margin-inline:auto}
+main.nova-bg:has(aside) input[type="text"],main.nova-bg:has(aside) form input:not([type="range"]){background:rgba(8,25,40,.85)!important;border:1px solid var(--line)!important;border-radius:999px!important;color:var(--text)!important;outline:none}
+main.nova-bg:has(aside) input:focus{border-color:rgba(103,232,249,.7)!important;box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.nova-md p{margin:0 0 .55rem}.nova-md p:last-child{margin-bottom:0}
+.nova-md ul,.nova-md ol{margin:.25rem 0 .55rem 1.15rem}.nova-md ul{list-style:disc}.nova-md ol{list-style:decimal}
+.nova-md code{background:rgba(125,211,252,.14);padding:.1rem .32rem;border-radius:.3rem;font-size:.88em}
+.nova-md pre{background:rgba(2,10,18,.85);border:1px solid var(--line);padding:.75rem;border-radius:.65rem;overflow-x:auto;margin:.5rem 0}
+.nova-md pre code{background:transparent;padding:0}
+.nova-md a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.nova-md h1,.nova-md h2,.nova-md h3{font-family:var(--font-display),"Space Grotesk",sans-serif;font-weight:600;margin:.7rem 0 .35rem;line-height:1.3}
+.nova-md strong{color:#fff}
+
+@media (max-width:640px){
+  .arc-reactor{width:min(72vw,340px);height:min(72vw,340px)}
+  main.nova-bg:has(aside) header{padding:10px 12px!important}
+  main.nova-bg:has(aside) header h1{font-size:14px!important;letter-spacing:.22em}
+  main.nova-bg:has(aside) section>div:first-child>div{padding-inline:12px!important}
+  main.nova-bg:has(aside) form{padding-inline:10px!important}
 }
-.nova-md p:last-child {
-  margin-bottom: 0;
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
-.nova-md ul,
-.nova-md ol {
-  margin: 0.25rem 0 0.5rem 1.1rem;
-}
-.nova-md ul {
-  list-style: disc;
-}
-.nova-md ol {
-  list-style: decimal;
-}
-.nova-md li {
-  margin-bottom: 0.25rem;
-}
-.nova-md strong {
-  color: #ffd9b3;
-}
-.nova-md h1,
-.nova-md h2,
-.nova-md h3 {
-  font-weight: 700;
-  margin: 0.5rem 0 0.35rem;
-}
-.nova-md code {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 0.1rem 0.35rem;
-  border-radius: 0.35rem;
-  font-size: 0.9em;
-}
-.nova-md pre {
-  background: rgba(0, 0, 0, 0.35);
-  padding: 0.75rem;
-  border-radius: 0.75rem;
-  overflow-x: auto;
-  margin: 0.5rem 0;
-}
-.nova-md pre code {
-  background: transparent;
-  padding: 0;
-}
-.nova-md a {
-  color: #5eb1ef;
-  text-decoration: underline;
-}
-@import url("https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=general-sans@500,600,700&display=swap");
-body{background:#04070d;font-family:"General Sans",sans-serif}
-.nova-bg{background:radial-gradient(700px 420px at 50% -5%,rgba(87,215,255,.16),transparent 60%),radial-gradient(600px 400px at 90% 100%,rgba(227,51,51,.10),transparent 60%),linear-gradient(rgba(87,215,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(87,215,255,.045) 1px,transparent 1px),#04070d;background-size:auto,auto,44px 44px,44px 44px,auto}
-.jarvis-title{font-family:"Clash Display",sans-serif;letter-spacing:.34em;color:#dff6ff;text-shadow:0 0 18px rgba(87,215,255,.65)}
-.arc-reactor{position:relative;width:104px;height:104px;margin:14px auto 4px}
-.arc-reactor .ring{position:absolute;border-radius:50%;border:2px solid rgba(87,215,255,.75)}
-.arc-reactor .r1{inset:0;border-style:dashed;animation:spin 14s linear infinite;box-shadow:0 0 24px rgba(87,215,255,.35),inset 0 0 24px rgba(87,215,255,.25)}
-.arc-reactor .r2{inset:16px;border-color:rgba(87,215,255,.45);border-top-color:#fff;animation:spin 6s linear infinite reverse}
-.arc-reactor .core{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#bdf1ff 38%,#57d7ff 62%,rgba(87,215,255,.15) 78%);box-shadow:0 0 34px 10px rgba(87,215,255,.75);animation:pulse 2.6s ease-in-out infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.09);opacity:1}}
-main button,main select,main textarea{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);border-radius:0!important}
-.nova-md strong{color:#bdf1ff}
-.nova-md a{color:#57d7ff}
-@media(prefers-reduced-motion:reduce){.arc-reactor *{animation:none!important}}
-/* Premium HUD polish */
-main{background-image:radial-gradient(900px 500px at 50% 0%,rgba(87,215,255,.13),transparent 62%)}
-aside{background:linear-gradient(180deg,rgba(10,22,38,.92),rgba(4,7,13,.96))!important;border-right:1px solid rgba(87,215,255,.25)!important;backdrop-filter:blur(14px)}
-.arc-reactor{width:132px;height:132px}
-.arc-reactor::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:repeating-conic-gradient(rgba(87,215,255,.55) 0 2deg,transparent 2deg 12deg);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 71%);animation:spin 40s linear infinite}
-.jarvis-title{font-size:clamp(34px,6vw,54px)}
-main textarea{background:rgba(8,20,34,.72)!important;border:1px solid rgba(87,215,255,.4)!important;backdrop-filter:blur(10px)}
-main textarea:focus{box-shadow:0 0 0 1px rgba(87,215,255,.7),0 0 26px rgba(87,215,255,.25)}
-.nova-md{background:linear-gradient(135deg,rgba(87,215,255,.09),rgba(87,215,255,.02))!important;border:1px solid rgba(87,215,255,.28)!important;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);border-radius:0!important}
-header p{letter-spacing:.14em;text-transform:uppercase;font-size:11px!important;color:#8fd8f2!important}
-.landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.hero-reactor{width:min(62vmin,520px);height:min(62vmin,520px);background:none;border:0;cursor:pointer;margin:0 auto}
-.hero-reactor .r3{inset:27%;border-color:rgba(190,240,255,.9);border-width:3px;box-shadow:0 0 30px rgba(87,215,255,.55),inset 0 0 30px rgba(87,215,255,.4);animation:spin 9s linear infinite}
-.hero-reactor .r1{border-width:3px;background:radial-gradient(circle,transparent 58%,rgba(87,215,255,.12) 72%,transparent 80%)}
-.hero-reactor .r2{inset:13%;border-width:10px;border-color:rgba(120,220,255,.28);border-top-color:rgba(255,255,255,.95)}
-.hero-reactor .core{inset:38%;background:radial-gradient(circle,#fff 0 30%,#e8fbff 45%,#8fe6ff 63%,#2fb9e8 80%,rgba(47,185,232,.2));box-shadow:0 0 70px 26px rgba(87,215,255,.8),0 0 160px 60px rgba(87,215,255,.35)}
-.landing-actions{position:absolute;bottom:7vh;display:flex;flex-direction:column;align-items:center;gap:14px}
-.chat-jarvis{background:transparent;color:#dff6ff;border:1px solid rgba(87,215,255,.65);padding:15px 42px;letter-spacing:.34em;font-family:"Clash Display",sans-serif;font-size:15px;cursor:pointer;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:.3s}
-.chat-jarvis:hover{background:rgba(87,215,255,.16);box-shadow:0 0 34px rgba(87,215,255,.45)}
-.wake-toggle{background:none;border:0;color:rgba(143,216,242,.75);letter-spacing:.28em;font-size:11px;cursor:pointer}
