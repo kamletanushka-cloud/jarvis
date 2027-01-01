@@ -173,6 +173,16 @@ export default function Home() {
       messages: [...history, { role: "model", text: "" }],
     });
     setInput("");
+    if (/github|repos/i.test(trimmed)) {
+      try {
+        const repos = await (await fetch("https://api.github.com/users/kamletanushka-cloud/repos?sort=updated&per_page=8")).json();
+        const list = repos.map((r: any) => "- **" + r.name + "**" + (r.description ? " — " + r.description : "") + " (" + r.language + ")").join("\n");
+        const text = "Your latest GitHub repositories, Tanushka:\n\n" + list;
+        updateChat(active.id, { messages: [...history, { role: "model", text }] });
+        if (voiceOut) speak("Here are your latest GitHub repositories.");
+        return;
+      } catch {}
+    }
     await streamReply(active.id, history, mode);
     setImage(null);
   }
@@ -412,7 +422,13 @@ export default function Home() {
                 className="w-28 accent-[#57d7ff]"
               />
             </label>
-            <span>≈ {approxTokens} tokens</span><button type="button" onClick={() => setVoiceOut(!voiceOut)} className="border border-white/15 bg-white/5 px-3 py-1.5">{voiceOut ? "VOICE ON" : "VOICE OFF"}</button>
+            <span>≈ {approxTokens} tokens</span>
+            </div>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs tracking-widest">
+            <a href="https://open.spotify.com" target="_blank" rel="noreferrer" className="border border-white/15 bg-white/5 px-3 py-1.5">SPOTIFY</a>
+            <a href="https://mail.google.com" target="_blank" rel="noreferrer" className="border border-white/15 bg-white/5 px-3 py-1.5">GMAIL</a>
+            <a href="https://github.com/kamletanushka-cloud" target="_blank" rel="noreferrer" className="border border-white/15 bg-white/5 px-3 py-1.5">GITHUB</a>
+            <button onClick={() => send("Show my latest GitHub repositories")} className="border border-white/15 bg-white/5 px-3 py-1.5">MY REPOS</button><button type="button" onClick={() => setVoiceOut(!voiceOut)} className="border border-white/15 bg-white/5 px-3 py-1.5">{voiceOut ? "VOICE ON" : "VOICE OFF"}</button>
           </div>
         </header>
 
