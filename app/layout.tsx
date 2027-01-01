@@ -1,19 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "J.A.R.V.I.S. — Iron Man AI by Tanushka Kamle",
-  description:
-    "J.A.R.V.I.S. is an Iron Man-inspired AI assistant powered by Google Gemini, built with Next.js by Tanushka Kamle. Cinema, beauty and code protocols included.",
+  title: "J.A.R.V.I.S.",
+  description: "J.A.R.V.I.S. by Tanushka Kamle.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#02070d",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${display.variable}`}>
       <body>{children}</body>
     </html>
   );
