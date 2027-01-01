@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return new Response("API key missing", { status: 500 });
 
-  const { messages, mode, model, temperature, image } = await req.json();
+  const { messages, mode, model, temperature, image,maxTokens } = await req.json();
   const ai = new GoogleGenAI({ apiKey });
 
   const contents = messages
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
     contents,
     config: {
       systemInstruction: PERSONAS[mode] ?? PERSONAS.nova,
-      temperature: temp,
+      temperature: temp,maxOutputTokens:Math.min(maxTokens||800,800),
     },
   });
 
