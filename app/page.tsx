@@ -181,6 +181,7 @@ export default function Home() {
     if (recording) { stopRecording(); return; }
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SR) {
+      //@ts-ignore
       if (navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined") { startRecording(); return; }
       setLog((l) => [...l.slice(-5), { who: "J.A.R.V.I.S.", text: "Voice input is not supported in this browser. Please type in chat instead." }]);
       return;
@@ -190,6 +191,7 @@ export default function Home() {
     rec.lang = "en-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
     rec.onstart = () => setStatus("listening");
     rec.onresult = (e: any) => { const t = e.results[0][0].transcript; recognitionRef.current = null; send(t, true); };
+    //@ts-ignore
     rec.onerror = () => { recognitionRef.current = null; setStatus("idle"); if (navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined") startRecording(); };
     rec.onend = () => { if (recognitionRef.current === rec) { recognitionRef.current = null; setStatus((s) => (s === "listening" ? "idle" : s)); } };
     recognitionRef.current = rec;
