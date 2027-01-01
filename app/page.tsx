@@ -7,6 +7,7 @@ type Status = "idle" | "listening" | "thinking" | "speaking" | "blocked" | "retr
 type Line = { who: "YOU" | "J.A.R.V.I.S."; text: string };
 const GREETING: Message = { role: "model", text: "At your service." };
 const VOICE_RULE = "\n[Voice conversation: answer in ONE short sentence, maximum 15 words. No lists, no preamble.]";
+if(typeof window!=="undefined")fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",text:"hi"}],mode:"nova",model:"gemini-3.5-flash-lite",temperature:0.2,maxTokens:1})}).catch(()=>{});
 
 function Reactor({ status, mini = false }: { status: Status; mini?: boolean }) {
   return (
@@ -67,11 +68,11 @@ export default function Home() {
       window.setTimeout(() => { if (!window.speechSynthesis.speaking) finish(); }, 12000);
     };
     if (window.speechSynthesis.getVoices().length) run();
-    else { window.speechSynthesis.onvoiceschanged = () => run(); window.setTimeout(run, 400); }
+    else { window.speechSynthesis.onvoiceschanged = () => run(); window.setTimeout(run,0); }
   }
   function restart() {
     if (voiceRef.current && viewRef.current === "reactor" && !busyRef.current)
-      window.setTimeout(() => { if (voiceRef.current && !busyRef.current && !recRef.current) listen(); }, 250);
+      window.setTimeout(() => { if (voiceRef.current && !busyRef.current && !recRef.current) listen(); }, 0);
   }
 
   async function send(raw: string, spoken: boolean) {
@@ -86,20 +87,20 @@ export default function Home() {
     try {
       const res = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: apiMessages.slice(-12), mode: "nova", model: "gemini-3.5-flash-lite", temperature: 0.7 }),
+        body: JSON.stringify({ messages: apiMessages.slice(-12), mode: "nova", model: "gemini-3.5-flash-lite", temperature: spoken?0.2:0.7,maxTokens:spoken?60:800 }),
       });
       if (!res.ok || !res.body) throw new Error("failed");
-      const reader = res.body.getReader(); const decoder = new TextDecoder();
+      const reader = res.body.getReader(); const decoder = new TextDecoder();let early=false;
       for (;;) {
         const { done, value } = await reader.read(); if (done) break;
         reply += decoder.decode(value, { stream: true });
         const snap = reply;
         setMessages([...history, { role: "model", text: snap }]);
-        if (spoken) setLog((p) => [...p.slice(0, -1), { who: "J.A.R.V.I.S.", text: snap }]);
+        if (spoken) setLog((p) => [...p.slice(0, -1), { who: "J.A.R.V.I.S.", text: snap }]);if(spoken&&!early&&/[.!?]/.test(reply)){early=true;speak(reply);}
       }
       if (!reply.trim()) reply = "Pardon, please repeat that.";
     } catch { reply = "Connection issue, please retry."; }
-    if (spoken) {
+    if (spoken&&!early) {
       const first = reply.split(/(?<=[.!?])\s/)[0].trim();
       reply = first.split(/\s+/).slice(0, 18).join(" ");
       setLog((p) => [...p.slice(0, -1), { who: "J.A.R.V.I.S.", text: reply }]);
@@ -136,7 +137,7 @@ export default function Home() {
       best = (finalText || interim).trim();
       if (best) setLive(best);
       window.clearTimeout(silence);
-      silence = window.setTimeout(submit, finalText ? 450 : 1200);
+      silence = window.setTimeout(submit, finalText ? 120 :650);
     };
     rec.onerror = (e: any) => {
       if (e?.error === "not-allowed" || e?.error === "service-not-allowed") { voiceRef.current = false; setStatus("blocked"); }
