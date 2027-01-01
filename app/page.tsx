@@ -42,7 +42,9 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [listening, setListening] = useState(false);
-  const [voiceOut, setVoiceOut] = useState(false);
+  const [voiceOut, setVoiceOut] = useState(true);
+  const [entered, setEntered] = useState(false);
+  const [wakeOn, setWakeOn] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
   const [model, setModel] = useState("gemini-3.5-flash-lite");
   const [temperature, setTemperature] = useState(0.7);
@@ -200,7 +202,15 @@ export default function Home() {
   function speak(text: string) {
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text.replace(/[*#`_>]/g, ""));
-    utterance.lang = "en-IN";
+    utterance.lang = "en-GB";
+    utterance.pitch = 0.82;
+    utterance.rate = 0.96;
+    const voices = speechSynthesis.getVoices();
+    const male = voices.find(v => /daniel|george|ryan|arthur|brian|christopher|google uk english male/i.test(v.name))
+      || voices.find(v => v.lang === "en-GB" && !/female|zira|samantha|karen|moira|fiona|serena/i.test(v.name))
+      || voices.find(v => /male|david|alex|fred/i.test(v.name));
+    if (male) utterance.voice = male;
+    utterance.onend = () => { if (voiceOut) setTimeout(() => voiceInput(), 350); };
     speechSynthesis.speak(utterance);
   }
 
@@ -244,10 +254,45 @@ export default function Home() {
     const recognition = new Recognition();
     recognition.lang = "en-IN";
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    recognition.onresult = (e: any) => setInput(e.results[0][0].transcript);
+    recognition.onresult = (e: any) => { const t = e.results[0][0].transcript; setInput(t); if (entered) setTimeout(() => send(t), 150); };
     recognition.onend = () => setListening(false);
     setListening(true);
     recognition.start();
+  }
+
+
+  useEffect(() => {
+    if (!wakeOn || entered) return;
+    const w = window as any;
+    const Recognition = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!Recognition) return;
+    const rec = new Recognition();
+    rec.lang = "en-IN"; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = (e: any) => {
+      const t = Array.from(e.results).map((r: any) => r[0].transcript).join(" ").toLowerCase();
+      if (t.includes("hey jarvis") || t.includes("hello jarvis")) {
+        rec.stop(); setEntered(true); setVoiceOut(true);
+        setTimeout(() => speak("At your service. How may I assist?"), 300);
+      }
+    };
+    rec.onend = () => { if (wakeOn && !entered) { try { rec.start(); } catch {} } };
+    try { rec.start(); } catch {}
+    return () => { rec.onend = null; try { rec.stop(); } catch {} };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wakeOn, entered]);
+
+  if (!entered) {
+    return (
+      <main className="nova-bg landing">
+        <button type="button" className="arc-reactor hero-reactor" onClick={() => { setEntered(true); setTimeout(() => speak("At your service. How may I assist?"), 250); }} aria-label="Wake JARVIS">
+          <span className="ring r1"></span><span className="ring r2"></span><span className="ring r3"></span><span className="core"></span>
+        </button>
+        <div className="landing-actions">
+          <button className="chat-jarvis" onClick={() => setEntered(true)}>CHAT WITH JARVIS</button>
+          <button className="wake-toggle" onClick={() => setWakeOn(!wakeOn)}>{wakeOn ? "LISTENING FOR \u201cHEY JARVIS\u201d" : "SAY \u201cHEY JARVIS\u201d"}</button>
+        </div>
+      </main>
+    );
   }
 
   return (
