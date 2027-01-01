@@ -71,3 +71,15 @@ main.nova-bg:has(aside) input:focus{border-color:rgba(103,232,249,.7)!important;
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+/* Reactor sizing guard: keep a true circle on every viewport */
+main.nova-bg:has(.arc-reactor):not(:has(aside))>div:first-child{width:fit-content;max-width:92vw;justify-self:center}
+button.arc-reactor{width:min(64vmin,430px)!important;height:min(64vmin,430px)!important;max-width:86vw;max-height:86vw;flex:none;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.arc-reactor::before{inset:auto;left:-4%;top:-4%;width:108%;height:108%}
+.arc-reactor::after{inset:auto;left:37%;top:37%;width:26%;height:26%}
+.arc-reactor>*:nth-child(1){inset:auto!important;left:0;top:0;width:100%!important;height:100%!important}
+.arc-reactor>*:nth-child(2){inset:auto!important;left:8.5%;top:8.5%;width:83%!important;height:83%!important}
+.arc-reactor>*:nth-child(3){inset:auto!important;left:17%;top:17%;width:66%!important;height:66%!important}
+.arc-reactor>*:nth-child(4){inset:auto!important;left:26%;top:26%;width:48%!important;height:48%!important}
+main.nova-bg:has(aside) aside>div:last-child p:last-child{display:none!important}
+@media (max-width:640px){button.arc-reactor{width:min(72vw,340px)!important;height:min(72vw,340px)!important}}
+.nova-bg{background:radial-gradient(circle 340px at 50% 40%,rgba(14,116,144,.16),transparent 70%),linear-gradient(180deg,#030a12,#010409 72%)!important}
