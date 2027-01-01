@@ -71,3 +71,5 @@ button,input{font:inherit}button{cursor:pointer;background:none;border:0;color:i
 .seg-inner{border:13px solid rgba(103,232,249,.16);border-left-color:rgba(165,243,252,.95);border-right-color:rgba(165,243,252,.95);filter:drop-shadow(0 0 9px rgba(103,232,249,.5))}
 .chat-link{color:#cfeefb;text-indent:0;padding-left:26px}
 .reactor-mini .seg-outer{border-width:5px}.reactor-mini .metal{border-width:3px}.reactor-mini .seg-inner{border-width:3px}
+.landing{position:relative}
+.chat-link{position:absolute;left:50%;translate:-50% 0;bottom:calc(30px + env(safe-area-inset-bottom));margin:0;color:#e8f6fc!important}
