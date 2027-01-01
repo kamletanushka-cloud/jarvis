@@ -102,3 +102,4 @@ button,input{font:inherit}button{cursor:pointer;background:none;border:0;color:i
 .seg-inner{width:72%;height:72%}
 .reactor-mini .seg-outer,.reactor-mini .metal{border-width:6px}
 @media (max-width:640px){.seg-outer,.metal{border-width:30px}.reactor-mini .seg-outer,.reactor-mini .metal{border-width:6px}}
+.chat-link{top:calc(16px + env(safe-area-inset-top));bottom:auto;left:auto;right:16px;translate:none;z-index:5}
