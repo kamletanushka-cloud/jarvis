@@ -14,6 +14,7 @@ const MODES = [
 ];
 
 const SUGGESTIONS = [
+  "Give me a morning briefing like JARVIS: date, a plan for today, and one movie for tonight",
   "Recommend a movie for tonight",
   "Give me a simple makeup look",
   "Explain AI like I'm five",
@@ -41,6 +42,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [listening, setListening] = useState(false);
+  const [voiceOut, setVoiceOut] = useState(false);
   const [copied, setCopied] = useState<number | null>(null);
   const [model, setModel] = useState("gemini-3.5-flash-lite");
   const [temperature, setTemperature] = useState(0.7);
@@ -138,6 +140,7 @@ export default function Home() {
           messages: [...history, { role: "model", text: reply }],
         });
       }
+      if (voiceOut && reply) speak(reply);
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
         updateChat(chatId, {
@@ -320,12 +323,12 @@ export default function Home() {
               EXPORT
             </button>
           </div>
-          <div className="arc-reactor" aria-hidden="true"><span className="ring r1"></span><span className="ring r2"></span><span className="core"></span></div>
+          <button type="button" onClick={voiceInput} title="Tap the reactor and speak" className="arc-reactor" style={{background:"none",border:0,cursor:"pointer",display:"block"}}><span className="ring r1"></span><span className="ring r2"></span><span className="core"></span></button>
           <h1 className="mt-2 jarvis-title text-4xl font-bold">
             J.A.R.V.I.S.
           </h1>
           <p className="mt-1 text-sm text-[#b9c4d6]">
-            Just A Rather Very Intelligent System · built by Tanushka Kamle
+            SYSTEM ONLINE · Just A Rather Very Intelligent System · built by Tanushka Kamle
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             {MODES.map((m) => (
@@ -364,7 +367,7 @@ export default function Home() {
                 className="w-28 accent-[#57d7ff]"
               />
             </label>
-            <span>≈ {approxTokens} tokens</span>
+            <span>≈ {approxTokens} tokens</span><button type="button" onClick={() => setVoiceOut(!voiceOut)} className="border border-white/15 bg-white/5 px-3 py-1.5">{voiceOut ? "VOICE ON" : "VOICE OFF"}</button>
           </div>
         </header>
 
