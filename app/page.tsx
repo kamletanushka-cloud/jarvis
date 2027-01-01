@@ -84,13 +84,14 @@ export default function Home() {
     if (spoken) setLog((p) => [...p.slice(-5), { who: "YOU", text }, { who: "J.A.R.V.I.S.", text: "…" }]);
     const apiMessages = history.map((m, i) => i === history.length - 1 && spoken ? { ...m, text: m.text + VOICE_RULE } : m);
     let reply = "";
+    let early = false;
     try {
       const res = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: apiMessages.slice(-12), mode: "nova", model: "gemini-3.5-flash-lite", temperature: spoken?0.2:0.7,maxTokens:spoken?60:800 }),
       });
       if (!res.ok || !res.body) throw new Error("failed");
-      const reader = res.body.getReader(); const decoder = new TextDecoder();let early=false;
+      const reader = res.body.getReader(); const decoder = new TextDecoder();
       for (;;) {
         const { done, value } = await reader.read(); if (done) break;
         reply += decoder.decode(value, { stream: true });
