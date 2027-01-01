@@ -107,3 +107,6 @@ main.nova-bg:has(aside) header>div:last-child{display:flex!important;flex-wrap:w
 main.nova-bg:has(aside) header div:has(>input[type="range"]){display:none!important}
 main.nova-bg:has(aside) header select{font-size:11px!important;padding:4px 8px!important;border-radius:999px!important;background:rgba(8,25,40,.9)!important;color:var(--text)!important;border:1px solid var(--line)!important}
 main.nova-bg:has(aside) header h1{margin:4px 0 2px!important}
+main.nova-bg:has(aside) form input:not([type="range"]){flex:1 1 auto!important;min-width:0!important}
+main.nova-bg:has(aside) form button{flex:none;padding-inline:14px!important}
+@media (max-width:640px){main.nova-bg:has(aside) form button{padding-inline:10px!important;font-size:11px!important}}
