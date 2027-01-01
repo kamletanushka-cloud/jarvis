@@ -63,7 +63,7 @@ export default function Home() {
     try {
       const res = await fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history, mode: "nova", model: "gemini-3.5-flash", temperature: 0.8 }),
+        body: JSON.stringify({ messages: history, mode: "nova", model: "gemini-3.5-flash-lite", temperature: 0.8 }),
       });
       if (!res.ok || !res.body) throw new Error("failed");
       const reader = res.body.getReader(); const decoder = new TextDecoder();
